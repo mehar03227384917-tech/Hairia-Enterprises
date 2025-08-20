@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Clothing Store</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+    }
+    header {
+      background: linear-gradient(90deg, #111, #444);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    nav {
+      background: #222;
+      padding: 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #28a745;
+    }
+    #search-bar {
+      width: 90%;
+      max-width: 400px;
+      display: block;
+      margin: 20px auto;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    section {
+      padding: 30px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: 0.3s;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .cart-btn {
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .cart-btn:hover {
+      background: #218838;
+    }
+    #cart {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+    #cart-items {
+      list-style: none;
+      padding: 0;
+    }
+    #cart-items li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .checkout-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 18px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    .checkout-btn:hover {
+      background: #0056b3;
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+    }
+    .modal-content h3 {
+      margin-bottom: 15px;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .modal-content button {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .modal-content button:hover {
+      background: #218838;
+    }
+    .close {
+      float: right;
+      cursor: pointer;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌟 My Clothing Store 🌟</h1>
+    <p>Trendy Fashion, Best Quality!</p>
+  </header>
+
+  <nav>
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#kids">Kids</a>
+    <a href="#cart">🛒 Cart</a>
+    <a href="#" onclick="openModal()">Login / Signup</a>
+  </nav>
+
+  <!-- Search Bar -->
+  <input type="text" id="search-bar" placeholder="🔍 Search products...">
+
+  <!-- MEN CATEGORY -->
+  <section id="men">
+    <h2>Men's Collection</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg" alt="Jacket">
+        <h3>Men Jacket</h3>
+        <p>Price: PKR 2500</p>
+        <button class="cart-btn" onclick="addToCart('Men Jacket',2500)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://images.pexels.com/photos/1674752/pexels-photo-1674752.jpeg" alt="Shalwar Kameez">
+        <h3>Shalwar Kameez</h3>
+        <p>Price: PKR 2000</p>
+        <button class="cart-btn" onclick="addToCart('Shalwar Kameez',2000)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOMEN CATEGORY -->
+  <section id="women">
+    <h2>Women's Collection</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg" alt="Kurta">
+        <h3>Women Kurta</h3>
+        <p>Price: PKR 1800</p>
+        <button class="cart-btn" onclick="addToCart('Women Kurta',1800)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg" alt="Dress">
+        <h3>Women Dress</h3>
+        <p>Price: PKR 3000</p>
+        <button class="cart-btn" onclick="addToCart('Women Dress',3000)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS CATEGORY -->
+  <section id="kids">
+    <h2>Kids' Collection</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://images.pexels.com/photos/45982/pexels-photo-45982.jpeg" alt="Kids Shirt">
+        <h3>Kids Shirt</h3>
+        <p>Price: PKR 1200</p>
+        <button class="cart-btn" onclick="addToCart('Kids Shirt',1200)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://images.pexels.com/photos/325876/pexels-photo-325876.jpeg" alt="Kids Outfit">
+        <h3>Kids Outfit</h3>
+        <p>Price: PKR 1500</p>
+        <button class="cart-btn" onclick="addToCart('Kids Outfit',1500)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART SECTION -->
+  <section id="cart">
+    <h2>Shopping Cart</h2>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: PKR <span id="cart-total">0</span></strong></p>
+    <a id="checkout-btn" class="checkout-btn" href="https://wa.me/923275910719?text=" target="_blank">Checkout on WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>© 2025 My Clothing Store | Designed with ❤️</p>
+  </footer>
+
+  <!-- LOGIN / SIGNUP MODAL -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Login / Signup</h3>
+      <input type="text" placeholder="Enter Email">
+      <input type="password" placeholder="Enter Password">
+      <button onclick="alert('Logged in successfully!')">Login</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({name, price});
+      updateCart();
+    }
+
+    function updateCart() {
+      let cartList = document.getElementById("cart-items");
+      let total = 0;
+      cartList.innerHTML = "";
+      cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item.name + " - PKR " + item.price;
+        cartList.appendChild(li);
+        total += item.price;
+      });
+      document.getElementById("cart-total").textContent = total;
+
+      // WhatsApp checkout link
+      let message = "I want to order: ";
+      cart.forEach(item => {
+        message += item.name + " (PKR " + item.price + "), ";
+      });
+      message += "Total = PKR " + total;
+      document.getElementById("checkout-btn").href =
+        "https://wa.me/923275910719?text=" + encodeURIComponent(message);
+    }
+
+    // Search functionality
+    document.getElementById("search-bar").addEventListener("keyup", function() {
+      let filter = this.value.toLowerCase();
+      let products = document.getElementsByClassName("product");
+      Array.from(products).forEach(function(product) {
+        let name = product.getElementsByTagName("h3")[0].innerText.toLowerCase();
+        if (name.indexOf(filter) > -1) {
+          product.style.display = "";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    });
+
+    // Modal functions
+    function openModal() {
+      document.getElementById("loginModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("loginModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
